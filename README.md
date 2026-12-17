@@ -75,6 +75,10 @@ The key part: grep -v '2026-07-1[4-9]\|2026-07-2[0-9]\|2026-07-3[0-1]' excludes 
 Or simpler — just exclude anything after July 13 using a date cutoff:
 dnf upgrade-minimal --advisory=$(dnf updateinfo list available -v | grep 'A-' | awk '$NF <= "2026-07-13"' | cut -d' ' -f1 | sort -u | tr '\n' ',')
 ```
+### Dry-run patch test using internal mirror repos only
+```
+dnf -y --disablerepo='*' --enablerepo='rhel--appstream-rhui-rpms,rhel-9-baseos-rhui-rpms,rhui-client-config-server-9' --setopt tsflags=test update
+```
 ### How to pull missing KBs for windows in patch manager
 ```
 for instance in "i-0dd2fd13e02ac642f" "i-0b0670e86c8212ee1"; do echo "Instance: $instance"; aws ssm describe-instance-patches --instance-id "$instance" --filters Key=State,Values=Missing Key=Severity,Values=Critical,Important --region us-east-1 --query 'Patches[*].KBId' --output json; echo "---"; done
