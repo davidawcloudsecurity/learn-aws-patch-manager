@@ -78,6 +78,8 @@ dnf upgrade-minimal --advisory=$(dnf updateinfo list available -v | grep 'A-' | 
 ### Dry-run patch test using internal mirror repos only
 ```
 dnf -y --disablerepo='*' --enablerepo='rhel--appstream-rhui-rpms,rhel-9-baseos-rhui-rpms,rhui-client-config-server-9' --setopt tsflags=test update
+or install
+dnf -y --disablerepo='*' --enablerepo='rhel--appstream-rhui-rpms,rhel-9-baseos-rhui-rpms,rhui-client-config-server-9' update
 ```
 ### How to pull missing KBs for windows in patch manager
 ```
